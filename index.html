@@ -1,0 +1,110 @@
+<!--
+Smart Image Compressor
+Single-file HTML/CSS/JS app
+Features:
+- Drag & drop and file input
+- Preview original and compressed image
+- Quality slider (0.1 - 1.0)
+- Output format selector (jpeg, webp, png)
+- Resize option (max width / height)
+- Show original and compressed size + % reduction
+- Download compressed image
+- Batch support (compress multiple images sequentially)
+- No backend required; runs in browser
+
+How to use:
+1. Open this file in a browser.
+2. Drag & drop images or click "Choose images".
+3. Adjust quality, format, and max dimension.
+4. Click "Compress" or compress happens automatically.
+5. Click "Download" to save the compressed image.
+-->
+
+<!doctype html>
+<html lang="fa">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Image Compressor</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Smart Image Compressor</h1>
+        <p class="lead"> Drag and drop files or select them — fast compression in the browser, no server </p>
+      </div>
+      <div style="margin-left:auto;text-align:right">
+        <div class="badge">Offline · No uploads</div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <div id="dropZone" class="drop" tabindex="0">
+          <div style="text-align:center">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" style="opacity:0.9"><path d="M12 3v6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12a7 7 0 0 1 14 0v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12v3a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <strong> Drag and drop files</strong>
+            <div class="muted">or</div>
+            <div style="margin-top:8px">
+              <label class="btn" for="fileInput">Select images</label>
+              <input id="fileInput" type="file" accept="image/*" multiple style="display:none">
+            </div>
+          </div>
+        </div>
+
+        <div class="previewList" id="previewList" aria-live="polite"></div>
+      </section>
+
+      <aside class="card">
+        <div class="settings">
+          <div>
+            <label>Output format</label>
+            <div class="row" style="margin-top:8px">
+              <select id="format" class="small">
+                <option value="image/jpeg">JPEG (high compatibility)</option>
+                <option value="image/webp">WebP (smaller)</option>
+                <option value="image/png">PNG (lossless)</option>
+              </select>
+              <div style="flex:1"></div>
+            </div>
+          </div>
+
+          <div>
+            <label>Quality: <span id="qualityVal">0.8</span></label>
+            <input id="quality" type="range" min="0.1" max="1" step="0.01" value="0.8">
+          </div>
+
+          <div>
+            <label>  Maximum dimensions (width/height): <span id="maxDimVal">2048</span> px</label>
+            <input id="maxDim" type="range" min="200" max="4096" step="8" value="2048">
+          </div>
+
+          <div>
+            <label>Batch mode</label>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button id="compressAll" class="btn">Compress all images</button>
+              <button id="clearAll" class="downloadBtn">Clear</button>
+            </div>
+          </div>
+
+          <div>
+            <label>Progress</label>
+            <div class="progress" style="margin-top:8px"><i id="progressBar"></i></div>
+          </div>
+
+          <footer>
+            <div>Download the result or add a new file</div>
+          </footer>
+        </div>
+      </aside>
+    </div>
+
+  </div>
+
+ <script src="/main.js"></script>
+</body>
+</html>
